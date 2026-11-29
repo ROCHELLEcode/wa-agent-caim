@@ -50,6 +50,20 @@ describe('esPedidoGenericoDeInfo', () => {
     }
   });
 
+  it('bug real: un reclamo/pedido de soporte (que de pasada menciona "incubadora") NUNCA dispara el catálogo — tiene que llegar al LLM para que derivar_a_asesor lo detecte', () => {
+    for (const t of [
+      'mi incubadora no prende, me ayudan?',
+      'la incubadora que compré no sirve',
+      'se me malogró la incubadora',
+      'mi incubadora se rompió',
+      'necesito un repuesto para mi incubadora',
+      'quisiera que me ayuden a reparar mi incubadora',
+    ]) {
+      assert.equal(esPedidoGenericoDeInfo(t), false, `NO debería matchear: "${t}"`);
+      assert.equal(esPedidoAmbiguoDeProducto(t), false, `tampoco debería ser ambiguo: "${t}"`);
+    }
+  });
+
   it('NO matchea mensajes con cualquier pista real de modelo/capacidad/precio', () => {
     for (const t of [
       'info de la ovni',

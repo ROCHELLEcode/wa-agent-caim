@@ -241,6 +241,20 @@ const PISTA_PREGUNTA_PUNTUAL =
 const PICADORA_SIGNAL = /\bpicadora(s)?\b/;
 const INCUBADORA_SIGNAL = /\b(incubadoras?|huevos?|gallinas?|patos?|pavos?|codorniz(ces)?|aves?)\b/;
 
+// Bug real reportado: "mi incubadora no prende, me ayudan?" contiene la
+// palabra "incubadora" (dispara SENAL_INFO_GENERICA) y no tiene número ni
+// línea ni "grande" — así que terminaba mandando el catálogo completo de
+// ventas a un cliente EXISTENTE pidiendo soporte, en vez de que la regla de
+// "REGLA MÁS IMPORTANTE" (derivar_a_asesor + silencio) llegue siquiera a
+// aplicarse — este chequeo determinístico corta el turno ANTES de que el
+// LLM vea el mensaje. Un reclamo/pedido de soporte NUNCA es un pedido
+// genérico de catálogo, lo mencionen o no de pasada.
+const PISTA_SOPORTE =
+  /\b(no prende|no enciende|no calienta|no gira|no funciona|no sirve|rompio|dejo de funcionar|ya no funciona|reparar|arreglar|repuesto(s)?)\b/;
+// "malogr" como substring (no palabra completa): cubre "malogro",
+// "malogrado/a(s)", "se malogró", etc. sin depender de la forma exacta.
+const CONTIENE_MALOGRO = /malogr/;
+
 function normalizarTexto(t: string): string {
   return t
     .normalize('NFD')
@@ -257,6 +271,7 @@ function esPedidoGenericoBase(t: string): boolean {
   if (PISTA_GRANDE.test(t)) return false;
   if (PISTA_PREGUNTA_PUNTUAL.test(t)) return false;
   if (PICADORA_SIGNAL.test(t)) return false;
+  if (PISTA_SOPORTE.test(t) || CONTIENE_MALOGRO.test(t)) return false;
   return SENAL_INFO_GENERICA.test(t);
 }
 
