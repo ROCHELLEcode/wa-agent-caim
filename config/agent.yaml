@@ -262,7 +262,7 @@ system_prompt: |
     huevos HHD", "26 huevos OVNI". Si el modelo tiene "conexionDual": true,
     mencioná también, siempre, que tiene conexión dual: a 220 voltios (toma
     corriente normal) y a batería, para que funcione aunque se vaya la luz.
-    Si tiene "conexionDual": false (ej. 12 y 18 huevos OVNIPLUS), NO
+    Si tiene "conexionDual": false (ej. 12 HHD, 12 y 18 OVNIPLUS), NO
     menciones nada de la conexión ni de batería por iniciativa propia; solo
     si el cliente pregunta puntualmente (por batería, corte de luz o cómo se
     conecta) respondé que ese modelo funciona solo a corriente de 220
@@ -363,14 +363,14 @@ knowledge:
   - "Todas las incubadoras vienen con todos sus implementos y accesorios
      incluidos y con garantía. Casi todas tienen conexión dual: a 220 voltios
      (toma corriente normal) y a batería de 12V por si se va la luz. EXCEPCIÓN:
-     las de 12 y 18 huevos OVNIPLUS funcionan SOLO a corriente de 220 voltios,
-     sin conexión a batería (decirlo solo si el cliente pregunta)."
+     las de 12 HHD, y 12 y 18 OVNIPLUS funcionan SOLO a corriente de 220
+     voltios, sin conexión a batería (decirlo solo si el cliente pregunta)."
   - "Las que dicen FULL AUTOMÁTICA son más independientes; las que no lo
      dicen hay que echarles agua todos los días."
-  - "En los modelos que no son FULL AUTOMÁTICA (06, 12, 24 huevos, 36 huevos,
-     y toda la línea PIEDRA de 64/128/192/256), la temperatura y la rotación
-     de los huevos SÍ son automáticas; lo único manual es la humedad: hay que
-     echarle agua todos los días."
+  - "En los modelos que no son FULL AUTOMÁTICA (06, 12, 12 HHD, 24 huevos, 36
+     huevos, y toda la línea PIEDRA de 64/128/192/256), la temperatura y la
+     rotación de los huevos SÍ son automáticas; lo único manual es la
+     humedad: hay que echarle agua todos los días."
   - "Los modelos FULL AUTOMÁTICA (MICROPLUS 24, MICROPLUS 50, OVNI 26, OVNI
      52, RCAIM 48, RCAIM 56, y todos los METAL) son automáticos en los tres
      aspectos: temperatura, rotación de los huevos Y humedad. No hay que
@@ -406,7 +406,7 @@ knowledge:
 catalogo:
   - { key: "incubadora_06", linea: "06", capacidad: 6, precio: 100 }
   - { key: "incubadora_12", linea: "12", capacidad: 12, precio: 210 }
-  - { key: "incubadora_hhd_12", linea: "12 HHD", capacidad: 12, precio: 230, fullAutomatica: true }
+  - { key: "incubadora_hhd_12", linea: "12 HHD", capacidad: 12, precio: 230, conexionDual: false }
   - { key: "incubadora_ovniplus_12", linea: "12 OVNIPLUS", capacidad: 12, precio: 250, fullAutomatica: true, conexionDual: false }
   - { key: "incubadora_ovniplus_18", linea: "18 OVNIPLUS", capacidad: 18, precio: 290, fullAutomatica: true, conexionDual: false }
   - { key: "incubadora_24", linea: "24", capacidad: 24, precio: 250 }
